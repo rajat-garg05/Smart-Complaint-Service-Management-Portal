@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Staff Portal - Smart Complaint Management</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="dashboard-body">
+
+<nav class="navbar" style="background-color: #273c75;">
+    <div class="nav-brand">Staff Portal - Issue Queue</div>
+    <div class="nav-actions">
+        <span id="staffGreeting">Loading...</span>
+        <button id="logoutBtn" class="btn btn-small btn-danger">Logout</button>
+    </div>
+</nav>
+
+<main class="dashboard-container">
+    <div class="dashboard-header">
+        <h2>Global Complaint Queue</h2>
+    </div>
+
+    <div class="analytics-grid">
+        <div class="kpi-card" style="cursor: pointer;" onclick="filterByStatus('ALL')">
+            <h4>Total Tickets</h4>
+            <h2 id="kpiTotal">...</h2>
+        </div>
+        <div class="kpi-card kpi-open" style="cursor: pointer;" onclick="filterByStatus('OPEN')">
+            <h4>Needs Attention (Open)</h4>
+            <h2 id="kpiOpen">...</h2>
+        </div>
+        <div class="kpi-card kpi-progress" style="cursor: pointer;" onclick="filterByStatus('IN_PROGRESS')">
+            <h4>In Progress</h4>
+            <h2 id="kpiProgress">...</h2>
+        </div>
+        <div class="kpi-card kpi-resolved" style="cursor: pointer;" onclick="filterByStatus('RESOLVED')">
+            <h4>Resolved</h4>
+            <h2 id="kpiResolved">...</h2>
+        </div>
+        <div class="kpi-card" style="border-top-color: #7f8c8d; cursor: pointer;" onclick="filterByStatus('CLOSED')">
+            <h4>Closed</h4>
+            <h2 id="kpiClosed">...</h2>
+        </div>
+    </div>
+
+    <div class="table-controls" style="display: flex; gap: 10px; align-items: center;">
+        <select id="priorityFilter" class="search-input" style="width: auto;" onchange="applyFilters()">
+            <option value="ALL">All Priorities</option>
+            <option value="HIGH">High</option>
+            <option value="MEDIUM">Medium</option>
+            <option value="LOW">Low</option>
+        </select>
+        <input type="text" id="searchInput" class="search-input" placeholder="Search by email, title, or ID..." style="flex-grow: 1; max-width: none;">
+    </div>
+
+    <div class="table-responsive">
+        <table class="complaint-table">
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Customer</th>
+                <th>Title</th>
+                <th>Priority</th>
+                <th>Update Status</th>
+                <th>Assign Engineer</th>
+                <th>Actions</th>
+            </tr>
+            </thead>
+            <tbody id="adminTableBody">
+            <tr>
+                <td colspan="6" class="text-center">Loading global queue...</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+
+<script src="js/api.js"></script>
+<script src="js/admin-dashboard.js"></script>
+</body>
+</html>

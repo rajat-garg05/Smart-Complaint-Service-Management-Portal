@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complaint Details - Smart Portal</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="dashboard-body">
+
+<nav class="navbar">
+    <div class="nav-brand">Smart Complaint Portal</div>
+    <div class="nav-actions">
+        <button onclick="window.location.href='dashboard.html'" class="btn btn-small">Back to Dashboard</button>
+    </div>
+</nav>
+
+<main class="dashboard-container details-grid">
+
+    <section class="details-card">
+        <h2 id="detailTitle">Loading...</h2>
+        <div class="meta-info">
+            <span id="detailStatus" class="badge">...</span>
+            <span id="detailPriority" class="badge">...</span>
+            <span class="date-text" id="detailDate"></span>
+        </div>
+
+        <hr>
+
+        <h3>Description</h3>
+        <p id="detailDescription" class="description-text">Loading description...</p>
+
+        <div id="attachmentSection" style="display: none;">
+            <hr>
+            <h3>Attachments</h3>
+            <ul id="attachmentList" class="attachment-list"></ul>
+        </div>
+
+        <div id="customerResolutionSection" style="display: none; margin-top: 20px; padding: 15px; background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 5px;">
+            <h4>Your issue has been marked as resolved.</h4>
+            <p>Is your issue fixed?</p>
+            <div style="margin-top: 10px;">
+                <button class="btn btn-success" id="confirmResolveBtn" style="margin-right: 10px;">Yes, Close Complaint</button>
+                <button class="btn btn-danger" id="reopenBtn">No, Reopen Complaint</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="chat-card">
+        <h3>Support Thread</h3>
+
+        <div class="chat-history" id="chatHistory"></div>
+
+        <form id="commentForm" class="comment-form">
+            <textarea id="commentText" rows="3" required placeholder="Type your message here..."></textarea>
+            <button type="submit" class="btn">Send Message</button>
+        </form>
+    </section>
+
+</main>
+
+<script src="js/api.js"></script>
+<script src="js/details.js"></script>
+</body>
+</html>

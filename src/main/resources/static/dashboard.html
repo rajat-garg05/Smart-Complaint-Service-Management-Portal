@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Complaint Portal - Dashboard</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="dashboard-body">
+
+<nav class="navbar">
+  <div class="nav-brand">Smart Complaint Portal</div>
+  <div class="nav-actions">
+    <span id="userGreeting">Loading...</span>
+    <button id="logoutBtn" class="btn btn-small btn-danger">Logout</button>
+  </div>
+</nav>
+
+<main class="dashboard-container">
+  <div class="dashboard-header">
+    <h2>My Complaints</h2>
+    <button id="newComplaintBtn" class="btn"> + New Complaint</button>
+  </div>
+
+  <div class="table-responsive">
+    <table class="complaint-table">
+      <thead>
+      <tr>
+        <th>ID</th>
+        <th>Title</th>
+        <th>Priority</th>
+        <th>Status</th>
+        <th>Date Created</th>
+        <th>Actions</th>
+      </tr>
+      </thead>
+      <tbody id="complaintsTableBody">
+      <tr>
+        <td colspan="6" class="text-center">Loading complaints...</td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
+</main>
+
+<div id="complaintModal" class="modal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h3>Submit New Complaint</h3>
+      <span class="close-btn" id="closeModalBtn">&times;</span>
+    </div>
+
+    <form id="createComplaintForm">
+      <div class="form-group">
+        <label for="title">Issue Title</label>
+        <input type="text" id="title" required placeholder="e.g., Internet Connection Dropping">
+      </div>
+
+      <div class="form-group">
+        <label for="description">Detailed Description</label>
+        <textarea id="description" rows="4" required placeholder="Describe your issue..."></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="priority">Priority Level</label>
+        <select id="priority" required>
+          <option value="LOW">Low</option>
+          <option value="MEDIUM">Medium</option>
+          <option value="HIGH">High</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="attachment">Attachment (Optional)</label>
+        <input type="file" id="attachment" accept=".jpg,.png,.pdf">
+      </div>
+
+      <div id="modalError" class="error-text"></div>
+
+      <button type="submit" class="btn">Submit Complaint</button>
+    </form>
+  </div>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/dashboard.js"></script>
+</body>
+</html>
